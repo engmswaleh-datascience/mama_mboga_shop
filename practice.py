@@ -4,18 +4,24 @@ total_trip_cost = 3 * cost_per_trip
 print (f"QN5 - The total cost of the trip: {total_trip_cost}")
 
 #6) Four friends share a KES 2,350 bill. Print each person's share using /, then //. Use % to find the shillings left over.
-total_share = 2350
-share_per_person = 2350/4
+bill = 2350
+friends = 4
+
+share_per_person = bill / friends
 print(f"QN6 - Each person share will be: {share_per_person}")
-whole_no_share_per_person = 2350//4
+
+whole_no_share_per_person = bill // friends
 print(f"Each person whole number share will be: {whole_no_share_per_person}")
-left_over = 2350%4
+
+left_over = bill % friends
 print(f"The left-over shillings will be: {left_over}")
 
 #7) A hotel packs 47 chapatis in bags of 6. How many full bags are there, and how many chapatis are left over?
-total_chapatis_packed = 47 # 6 chapatis per bag
-number_of_fullbags = 47//6
-number_of_chapatis_remaining = 47%6
+total_chapatis_packed = 47
+chapatis_per_bag = 6
+number_of_fullbags = total_chapatis_packed // chapatis_per_bag
+number_of_chapatis_remaining = total_chapatis_packed % chapatis_per_bag
+
 print(f"QN7 - The number of full bags: {number_of_fullbags}")
 print(f"The number of remaining chapatis: {number_of_chapatis_remaining}")
 
@@ -31,9 +37,11 @@ print(f"QN8 - The final amount after 3 years is: {final_amount}")
 # 9) A class lasts 135 minutes. Convert this to hours and minutes using // and %.
 total_class_duration_minutes = 135
 number_of_mins_per_hour = 60
-class_duration_hours = 135//60
-duration_remainder_in_minutes = 135%60
-print(f"QN9 - The total duration of the class in hours is: {class_duration_hours} and {duration_remainder_in_minutes} minutes")
+
+class_duration_hours = total_class_duration_minutes // number_of_mins_per_hour
+duration_remainder_in_minutes = total_class_duration_minutes % number_of_mins_per_hour
+
+print(f"QN9 - The total duration of the class in hours is: {class_duration_hours} hours and {duration_remainder_in_minutes} minutes")
 
 # 10) Predict the result first, then run it: 10 + 4 * 2 ** 2 and (10 + 4) * 2 ** 2. Explain the difference in a comment.
 equation1 = 10 + 4 * 2 ** 2
@@ -89,7 +97,8 @@ full_phone = "+254" + number_without_zero
 print(full_phone)
 
 # 15) Join ["data", "engineering", "cohort", "9"] into data-engineering-cohort-9.
-joined_word = 'data'+'-'+'engineering'+'-'+'cohort'+'-'+'9'
+words = ["data", "engineering", "cohort", "9"]
+joined_word = "-".join(words)
 print(joined_word)
 
 #16) Section D: Mini project – M-Pesa message reader (practice.py)
@@ -101,8 +110,8 @@ print(transaction_code)
 
 #17) Extract the amount sent and convert it to a number. You'll need to remove the comma.
 message = "QK7H2X9 Confirmed. Ksh1,250.00 sent to JOHN KAMAU 0712345678 on 2/12/26 at 7:15 PM. New M-PESA balance is Ksh3,480.50. Transaction cost, Ksh13.00."
-amount_sent = message[19:30]
-amount_sent = amount_sent.replace(",","")
+amount_sent = message[22:30]
+amount_sent = float(amount_sent.replace(",",""))
 print(amount_sent)
 
 #18) Extract the recipient's name and print it in title case: John Kamau.
@@ -131,7 +140,7 @@ print(f"QN20 - This is the balance before the transaction: {amount_before_transa
 #21) Work out the transaction cost as a percentage of the amount sent, rounded to 2 decimal places.
 numerical_transaction_cost = float(transaction_cost)
 numerical_amount_sent = float(amount_sent)
-transaction_cost_as_a_percentage = round((numerical_transaction_cost/numerical_amount_sent),2)
+transaction_cost_as_a_percentage = round((numerical_transaction_cost/numerical_amount_sent)*100,2)
 print(f"QN21 - The transaction cost as a percentage is: {transaction_cost_as_a_percentage}")
 
 #22) Print clean summary using f-strings
@@ -147,3 +156,45 @@ print(f"After:     KES {new_balance}")
 # Keep the rest of the code identical to generate the same summary for the pasted message.
 
 message = input("Paste M-Pesa confirmation message: ").strip()
+
+# 1. Transaction code
+code = message.split()[0]
+
+# 2. Amount sent (between "Ksh" and " sent to ")
+amount_start = message.find("Ksh") + len("Ksh")
+amount_end = message.find(" sent to ", amount_start)
+amount = float(message[amount_start:amount_end].replace(",", ""))
+
+# 3. Recipient name (after " sent to ", before the phone number token)
+recipient_start = amount_end + len(" sent to ")
+recipient_section = message[recipient_start:]
+name_parts = []
+for token in recipient_section.split():
+    if token[0].isdigit():
+        break
+    name_parts.append(token)
+recipient = " ".join(name_parts).title()
+
+# 4. New balance
+bal_marker = "New M-PESA balance is Ksh"
+bal_start = message.find(bal_marker) + len(bal_marker)
+bal_end = message.find(". Transaction cost", bal_start)
+new_balance = float(message[bal_start:bal_end].replace(",", ""))
+
+# 5. Transaction cost
+cost_marker = "Transaction cost, Ksh"
+cost_start = message.find(cost_marker) + len(cost_marker)
+cost_end = message.find(".", cost_start)
+cost = float(message[cost_start:cost_end].replace(",", ""))
+
+# 6. Calculations
+before_balance = new_balance + amount + cost
+cost_pct = round((cost / amount) * 100, 2)
+
+# 7. Summary output
+print(f"Code:      {code}")
+print(f"Sent to:   {recipient}")
+print(f"Amount:    KES {amount:,.2f}")
+print(f"Cost:      KES {cost:,.2f} ({cost_pct:.2f}%)")
+print(f"Before:    KES {before_balance:,.2f}")
+print(f"After:     KES {new_balance:,.2f}")

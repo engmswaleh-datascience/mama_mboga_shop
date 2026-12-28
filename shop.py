@@ -3,12 +3,16 @@ shop_name = 'Mama Mboga Shop Assistant'
 print(f"Welcome to {shop_name}")
 
 #Store 5 items and their prices in variables (e.g. sukuma 20, tomatoes 10, onions 15). Print each one as Sukuma: KES 20.
-sukuma, tomatoes, onions, potatoes, carrots = ("KES 20","KES 10","KES 15","KES 50","KES 30")
-print (f"Sukuma: {sukuma}")
-print (f"Tomatoes: {tomatoes}")
-print (f"Onions: {onions}")
-print (f"Potatoes: {potatoes}")
-print (f"Carrots: {carrots}")
+sukuma, tomatoes, onions, potatoes, carrots = (20, 10, 15, 50, 30)
+total = sukuma + tomatoes + onions + potatoes + carrots
+
+print(f"Sukuma: KES {sukuma}")
+print(f"Tomatoes: KES {tomatoes}")
+print(f"Onions: KES {onions}")
+print(f"Potatoes: KES {potatoes}")
+print(f"Carrots: KES {carrots}")
+print(f"Total: KES {total}")
+
 
 # Ask the customer for their name and greet them, e.g. Karibu, Amina!
 customer_name = input("What is your good name: ")
